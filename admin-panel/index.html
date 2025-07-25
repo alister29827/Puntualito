@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administrador</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom Styles -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Simple transition for content fade-in */
+        .content-section {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        .content-section.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom scrollbar for better aesthetics */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+    </style>
+</head>
+<body class="bg-slate-100">
+
+    <div class="flex min-h-screen">
+        <!-- Sidebar -->
+        <aside class="w-64 bg-slate-800 text-white flex-shrink-0 flex flex-col">
+            <div class="h-16 flex items-center justify-center bg-slate-900">
+                <h1 class="text-xl font-bold tracking-wider">👨‍💼 AdminPanel</h1>
+            </div>
+            <nav class="flex-1 px-4 py-6 space-y-2">
+                <a href="#crear-usuario" class="nav-link flex items-center px-4 py-2.5 text-sm font-medium rounded-lg bg-slate-700 text-white">
+                    <svg class="w-5 h-5 mr-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" /></svg>
+                    Crear Usuario
+                </a>
+                <a href="#trabajadores" class="nav-link flex items-center px-4 py-2.5 text-sm font-medium rounded-lg hover:bg-slate-700 hover:text-white transition-colors">
+                    <svg class="w-5 h-5 mr-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.653-.125-1.273-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.653.125-1.273.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
+                    Trabajadores
+                </a>
+                <a href="#reportes" class="nav-link flex items-center px-4 py-2.5 text-sm font-medium rounded-lg hover:bg-slate-700 hover:text-white transition-colors">
+                    <svg class="w-5 h-5 mr-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+                    Reportes
+                </a>
+                <a href="#configuracion" class="nav-link flex items-center px-4 py-2.5 text-sm font-medium rounded-lg hover:bg-slate-700 hover:text-white transition-colors">
+                    <svg class="w-5 h-5 mr-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                    Configuración
+                </a>
+            </nav>
+            <div class="px-4 py-4 mt-auto">
+                 <a href="#" class="flex items-center w-full px-4 py-2.5 text-sm font-medium rounded-lg hover:bg-slate-700 transition-colors">
+                    <svg class="w-5 h-5 mr-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" /></svg>
+                    Cerrar Sesión
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-6 sm:p-10">
+            <!-- Header -->
+            <header class="flex justify-between items-center pb-6 border-b border-slate-200">
+                <div>
+                    <h2 id="page-title" class="text-2xl font-bold text-slate-800">Crear Nuevo Usuario</h2>
+                    <p class="text-sm text-slate-500">Rellena el formulario para añadir un nuevo trabajador.</p>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <p class="text-sm font-medium text-slate-600 hidden sm:block">Admin. Juan Pérez</p>
+                    <img class="w-10 h-10 rounded-full" src="https://placehold.co/100x100/E2E8F0/475569?text=JP" alt="Avatar de usuario">
+                </div>
+            </header>
+
+            <!-- Content Sections -->
+            <div id="content-container" class="mt-8">
+
+                <!-- Section: Crear Usuario -->
+                <section id="crear-usuario" class="content-section active">
+                    <div class="bg-white p-8 rounded-xl shadow-lg max-w-2xl mx-auto">
+                        <h3 class="text-xl font-semibold text-slate-700 mb-6">Datos del Trabajador</h3>
+                        <form action="#" method="POST" class="space-y-6">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="first-name" class="block text-sm font-medium text-slate-600">Nombres</label>
+                                    <input type="text" name="first-name" id="first-name" placeholder="Ej: Ana" class="mt-1 block w-full px-4 py-2 bg-slate-50 border border-slate-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+                                </div>
+                                <div>
+                                    <label for="last-name" class="block text-sm font-medium text-slate-600">Apellidos</label>
+                                    <input type="text" name="last-name" id="last-name" placeholder="Ej: Torres" class="mt-1 block w-full px-4 py-2 bg-slate-50 border border-slate-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+                                </div>
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-slate-600">Correo Electrónico</label>
+                                <input type="email" name="email" id="email" placeholder="ejemplo@correo.com" class="mt-1 block w-full px-4 py-2 bg-slate-50 border border-slate-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+                            </div>
+                            <div>
+                                <label for="password" class="block text-sm font-medium text-slate-600">Clave de Acceso</label>
+                                <input type="password" name="password" id="password" placeholder="••••••••" class="mt-1 block w-full px-4 py-2 bg-slate-50 border border-slate-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+                                <p class="mt-1 text-xs text-slate-400">La clave será para que el trabajador use la app móvil.</p>
+                            </div>
+                            <div class="flex justify-end pt-4">
+                                <button type="submit" class="w-full sm:w-auto inline-flex justify-center items-center px-6 py-3 border border-transparent text-base font-medium rounded-lg shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-transform transform hover:scale-105">
+                                    Crear Usuario
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- Section: Trabajadores -->
+                <section id="trabajadores" class="content-section">
+                    <div class="bg-white p-6 sm:p-8 rounded-xl shadow-lg">
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full divide-y divide-slate-200">
+                                <thead class="bg-slate-50">
+                                    <tr>
+                                        <th scope="col" class="px-6 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Trabajador</th>
+                                        <th scope="col" class="px-6 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Estado</th>
+                                        <th scope="col" class="px-6 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Horas (Semana)</th>
+                                        <th scope="col" class="px-6 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Historial</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="bg-white divide-y divide-slate-200">
+                                    <!-- Fila de ejemplo 1 -->
+                                    <tr>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <div class="flex items-center">
+                                                <div class="flex-shrink-0 h-10 w-10">
+                                                    <img class="h-10 w-10 rounded-full" src="https://placehold.co/100x100/E0E7FF/4338CA?text=LR" alt="">
+                                                </div>
+                                                <div class="ml-4">
+                                                    <div class="text-sm font-medium text-slate-900">Luis Rodriguez</div>
+                                                    <div class="text-sm text-slate-500">luis.r@empresa.com</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Activo</span>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-600">42.5 hrs</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                            <a href="#" class="text-blue-600 hover:text-blue-900">Ver Detalles</a>
+                                        </td>
+                                    </tr>
+                                    <!-- Fila de ejemplo 2 -->
+                                    <tr>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <div class="flex items-center">
+                                                <div class="flex-shrink-0 h-10 w-10">
+                                                    <img class="h-10 w-10 rounded-full" src="https://placehold.co/100x100/FEE2E2/B91C1C?text=MG" alt="">
+                                                </div>
+                                                <div class="ml-4">
+                                                    <div class="text-sm font-medium text-slate-900">Mariela Garcia</div>
+                                                    <div class="text-sm text-slate-500">mariela.g@empresa.com</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Activo</span>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-600">38.0 hrs</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                            <a href="#" class="text-blue-600 hover:text-blue-900">Ver Detalles</a>
+                                        </td>
+                                    </tr>
+                                    <!-- Fila de ejemplo 3 -->
+                                    <tr>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <div class="flex items-center">
+                                                <div class="flex-shrink-0 h-10 w-10">
+                                                    <img class="h-10 w-10 rounded-full" src="https://placehold.co/100x100/FEF9C3/854D0E?text=CF" alt="">
+                                                </div>
+                                                <div class="ml-4">
+                                                    <div class="text-sm font-medium text-slate-900">Carlos Flores</div>
+                                                    <div class="text-sm text-slate-500">carlos.f@empresa.com</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800">Inactivo</span>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-600">0 hrs</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                            <a href="#" class="text-blue-600 hover:text-blue-900">Ver Detalles</a>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section: Reportes -->
+                <section id="reportes" class="content-section">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Reporte Diario -->
+                        <div class="bg-white p-6 rounded-xl shadow-lg flex flex-col items-center text-center">
+                            <div class="bg-blue-100 p-4 rounded-full mb-4">
+                                <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                            </div>
+                            <h4 class="font-semibold text-slate-800 text-lg">Reporte Diario</h4>
+                            <p class="text-slate-500 text-sm mb-4">Asistencia del día de hoy.</p>
+                            <button class="w-full mt-auto bg-slate-800 text-white px-4 py-2 rounded-lg font-medium hover:bg-slate-700 transition-colors">Descargar</button>
+                        </div>
+                        <!-- Reporte Semanal -->
+                        <div class="bg-white p-6 rounded-xl shadow-lg flex flex-col items-center text-center">
+                             <div class="bg-green-100 p-4 rounded-full mb-4">
+                                <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"></path></svg>
+                            </div>
+                            <h4 class="font-semibold text-slate-800 text-lg">Reporte Semanal</h4>
+                            <p class="text-slate-500 text-sm mb-4">Resumen de la semana actual.</p>
+                            <button class="w-full mt-auto bg-slate-800 text-white px-4 py-2 rounded-lg font-medium hover:bg-slate-700 transition-colors">Descargar</button>
+                        </div>
+                        <!-- Reporte Mensual -->
+                        <div class="bg-white p-6 rounded-xl shadow-lg flex flex-col items-center text-center">
+                             <div class="bg-purple-100 p-4 rounded-full mb-4">
+                                <svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
+                            </div>
+                            <h4 class="font-semibold text-slate-800 text-lg">Reporte Mensual</h4>
+                            <p class="text-slate-500 text-sm mb-4">Informe completo del mes.</p>
+                            <button class="w-full mt-auto bg-slate-800 text-white px-4 py-2 rounded-lg font-medium hover:bg-slate-700 transition-colors">Descargar</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section: Configuración -->
+                <section id="configuracion" class="content-section">
+                     <div class="bg-white p-8 rounded-xl shadow-lg max-w-2xl mx-auto">
+                        <h3 class="text-xl font-semibold text-slate-700 mb-2">Configuración del Sistema</h3>
+                        <p class="text-sm text-slate-500 mb-6">Ajustes para la validación de asistencia.</p>
+                        <form action="#" method="POST" class="space-y-6">
+                            <div>
+                                <label for="wifi-ssid" class="block text-sm font-medium text-slate-600">Red WiFi Válida (SSID)</label>
+                                <input type="text" name="wifi-ssid" id="wifi-ssid" placeholder="Ej: OficinaNet_5G" class="mt-1 block w-full px-4 py-2 bg-slate-50 border border-slate-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+                                <p class="mt-1 text-xs text-slate-400">El marcaje de asistencia solo será válido si el trabajador está conectado a esta red WiFi.</p>
+                            </div>
+                           
+                            <div class="flex justify-end pt-4">
+                                <button type="submit" class="w-full sm:w-auto inline-flex justify-center items-center px-6 py-3 border border-transparent text-base font-medium rounded-lg shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-transform transform hover:scale-105">
+                                    Guardar Cambios
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const contentSections = document.querySelectorAll('.content-section');
+            const pageTitle = document.getElementById('page-title');
+            const pageSubtitle = pageTitle.nextElementSibling;
+
+            // Titles for each section
+            const titles = {
+                'crear-usuario': {
+                    title: 'Crear Nuevo Usuario',
+                    subtitle: 'Rellena el formulario para añadir un nuevo trabajador.'
+                },
+                'trabajadores': {
+                    title: 'Lista de Trabajadores',
+                    subtitle: 'Gestiona los trabajadores activos e inactivos.'
+                },
+                'reportes': {
+                    title: 'Reportes de Asistencia',
+                    subtitle: 'Descarga los informes de asistencia por período.'
+                },
+                'configuracion': {
+                    title: 'Configuración del Sistema',
+                    subtitle: 'Ajustes para la validación de asistencia.'
+                }
+            };
+
+            function switchTab(targetId) {
+                // Update nav links style
+                navLinks.forEach(link => {
+                    if (link.getAttribute('href') === `#${targetId}`) {
+                        link.classList.add('bg-slate-700', 'text-white');
+                        link.classList.remove('hover:bg-slate-700', 'hover:text-white');
+                    } else {
+                        link.classList.remove('bg-slate-700', 'text-white');
+                        link.classList.add('hover:bg-slate-700', 'hover:text-white');
+                    }
+                });
+
+                // Show/hide content sections
+                contentSections.forEach(section => {
+                    if (section.id === targetId) {
+                        section.classList.add('active');
+                    } else {
+                        section.classList.remove('active');
+                    }
+                });
+
+                // Update page header
+                if (titles[targetId]) {
+                    pageTitle.textContent = titles[targetId].title;
+                    pageSubtitle.textContent = titles[targetId].subtitle;
+                }
+            }
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    // Update URL hash without jumping
+                    history.pushState(null, null, `#${targetId}`);
+                    switchTab(targetId);
+                });
+            });
+
+            // Handle initial page load based on URL hash
+            const initialTab = window.location.hash.substring(1) || 'crear-usuario';
+            switchTab(initialTab);
+
+            // Handle back/forward browser buttons
+            window.addEventListener('popstate', () => {
+                const tabId = window.location.hash.substring(1) || 'crear-usuario';
+                switchTab(tabId);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jefa Tania Liseht</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom Styles -->
+    <!-- SheetJS para exportar a Excel -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Simple transition for content fade-in */
+        .content-section {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        .content-section.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom scrollbar for better aesthetics */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+    </style>
+</head>
+<body class="bg-slate-100">
+
+    <div class="flex min-h-screen bg-gradient-to-br from-blue-50 via-slate-100 to-purple-100">
+        <!-- Sidebar mejorada -->
+        <aside class="w-72 bg-gradient-to-b from-slate-900 via-slate-800 to-slate-700 text-white flex-shrink-0 flex flex-col shadow-2xl rounded-r-3xl">
+            <div class="h-20 flex items-center justify-center bg-slate-900 rounded-br-3xl shadow-lg">
+                <h1 class="text-2xl font-extrabold tracking-wider flex items-center gap-2"><span class="text-blue-400">⏰</span> puntualito</h1>
+            </div>
+            <nav class="flex-1 px-6 py-8 space-y-3">
+                <a href="#trabajadores" class="nav-link flex items-center gap-3 px-5 py-3 text-base font-semibold rounded-xl bg-gradient-to-r from-blue-700 to-blue-500 shadow-md transition-all duration-200">
+                    <span class="material-icons text-lg">groups</span> Trabajadores
+                </a>
+                <a href="#notas" class="nav-link flex items-center gap-3 px-5 py-3 text-base font-semibold rounded-xl hover:bg-purple-700/80 hover:shadow-lg transition-all duration-200">
+                    <span class="material-icons text-lg">sticky_note_2</span> Notas
+                </a>
+                <a href="#crear-usuario" class="nav-link flex items-center gap-3 px-5 py-3 text-base font-semibold rounded-xl hover:bg-blue-700/80 hover:shadow-lg transition-all duration-200">
+                    <span class="material-icons text-lg">person_add</span> Crear Usuario
+                </a>
+                <a href="#reportes" class="nav-link flex items-center gap-3 px-5 py-3 text-base font-semibold rounded-xl hover:bg-blue-700/80 hover:shadow-lg transition-all duration-200">
+                    <span class="material-icons text-lg">bar_chart</span> Reportes
+                </a>
+                <a href="#configuracion" class="nav-link flex items-center gap-3 px-5 py-3 text-base font-semibold rounded-xl hover:bg-blue-700/80 hover:shadow-lg transition-all duration-200">
+                    <span class="material-icons text-lg">settings</span> Configuración
+                </a>
+            </nav>
+            <div class="px-6 py-6 mt-auto">
+                 <a href="#" class="flex items-center w-full px-5 py-3 text-base font-semibold rounded-xl hover:bg-blue-700/80 transition-all gap-3">
+                    <span class="material-icons text-lg">logout</span> Cerrar Sesión
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-4 sm:p-10">
+            <!-- Header -->
+            <header class="flex flex-col sm:flex-row justify-between items-center pb-6 border-b border-slate-200 gap-4">
+                <div>
+                    <h2 id="page-title" class="text-3xl font-extrabold text-slate-800 tracking-tight">Crear Nuevo Usuario</h2>
+                    <p class="text-base text-slate-500 mt-1">Rellena el formulario para añadir un nuevo trabajador.</p>
+                </div>
+                <div class="flex items-center gap-4">
+                    <p class="text-base font-semibold text-slate-600 hidden sm:block">Admin. Tania Oliva</p>
+                    <img class="w-12 h-12 rounded-full border-2 border-blue-400 shadow-md" src="imagenes/myAvatar.png" alt="Avatar de usuario">
+                </div>
+            </header>
+
+            <!-- Content Sections -->
+            <div id="content-container" class="mt-8">
+
+                <!-- Section: Notas -->
+                <section id="notas" class="content-section">
+                    <div class="bg-white/90 p-8 rounded-3xl shadow-2xl border border-purple-100">
+                        <h3 class="text-2xl font-bold text-purple-700 mb-6 flex items-center gap-2"><span class="material-icons text-purple-400">sticky_note_2</span> Notas de los Trabajadores</h3>
+                        <div class="overflow-x-auto rounded-xl border border-slate-200">
+                            <table class="min-w-full divide-y divide-purple-100">
+                                <thead class="bg-gradient-to-r from-purple-50 to-purple-100">
+                                    <tr>
+                                        <th>Usuario</th>
+                                        <th>Código</th>
+                                        <th>Fecha</th>
+                                        <th>Hora</th>
+                                        <th>Nota</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tabla-notas">
+                                    <!-- Las filas se insertarán aquí -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section: Crear Usuario -->
+                <section id="crear-usuario" class="content-section active">
+                    <div class="bg-white/90 p-10 rounded-3xl shadow-2xl max-w-2xl mx-auto border border-blue-100">
+                        <h3 class="text-2xl font-bold text-blue-700 mb-8 flex items-center gap-2"><span class="material-icons text-blue-400">person_add</span> Datos del Trabajador</h3>
+                        <form action="#" method="POST" class="space-y-7">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
+                                <div>
+                                    <label for="first-name" class="block text-base font-semibold text-slate-600 mb-1">Nombres</label>
+                                    <input type="text" name="first-name" id="first-name" placeholder="Ej: Ana" class="mt-1 block w-full px-5 py-3 bg-slate-50 border border-blue-200 rounded-xl shadow focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-blue-400 transition text-lg">
+                                </div>
+                                <div>
+                                    <label for="last-name" class="block text-base font-semibold text-slate-600 mb-1">Apellidos</label>
+                                    <input type="text" name="last-name" id="last-name" placeholder="Ej: Torres" class="mt-1 block w-full px-5 py-3 bg-slate-50 border border-blue-200 rounded-xl shadow focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-blue-400 transition text-lg">
+                                </div>
+                            </div>
+                            <div>
+                                <label for="email" class="block text-base font-semibold text-slate-600 mb-1">Usuario</label>
+                                <input type="text" name="email" id="email" placeholder="Ana" class="mt-1 block w-full px-5 py-3 bg-slate-50 border border-blue-200 rounded-xl shadow focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-blue-400 transition text-lg" autocomplete="off">
+                            </div>
+                            <div>
+                                <label for="password" class="block text-base font-semibold text-slate-600 mb-1">Clave de Acceso</label>
+                                <input type="password" name="password" id="password" placeholder="••••••••" class="mt-1 block w-full px-5 py-3 bg-slate-50 border border-blue-200 rounded-xl shadow focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-blue-400 transition text-lg">
+                                <p class="mt-2 text-xs text-slate-400">La clave será para que el trabajador use la app móvil.</p>
+                            </div>
+                            <div class="flex justify-end pt-4">
+                                <button type="submit" class="w-full sm:w-auto inline-flex justify-center items-center px-8 py-3 border border-transparent text-lg font-bold rounded-xl shadow text-white bg-gradient-to-r from-blue-700 to-blue-500 hover:from-blue-800 hover:to-blue-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-400 transition-transform transform hover:scale-105">
+                                    Crear Usuario
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- Section: Trabajadores -->
+                <section id="trabajadores" class="content-section">
+                    <div class="bg-white/90 p-8 rounded-3xl shadow-2xl border border-blue-100">
+                        <h3 class="text-2xl font-bold text-blue-700 mb-6 flex items-center gap-2"><span class="material-icons text-blue-400">groups</span> Lista de Trabajadores</h3>
+                        <div class="overflow-x-auto rounded-xl border border-slate-200">
+                            <table class="min-w-full divide-y divide-blue-100">
+                                <thead class="bg-gradient-to-r from-blue-50 to-blue-100">
+                                    <tr>
+                                        <th scope="col" class="px-6 py-3 text-left text-xs font-bold text-blue-600 uppercase tracking-wider">Trabajador</th>
+                                        <th scope="col" class="px-6 py-3 text-left text-xs font-bold text-blue-600 uppercase tracking-wider">Usuario</th>
+                                        <th scope="col" class="px-6 py-3 text-left text-xs font-bold text-blue-600 uppercase tracking-wider">Código</th>
+                                        <th scope="col" class="px-6 py-3 text-left text-xs font-bold text-blue-600 uppercase tracking-wider">Horas (Semana)</th>
+                                        <th scope="col" class="px-6 py-3 text-left text-xs font-bold text-blue-600 uppercase tracking-wider">Historial</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tablaTrabajadores" class="bg-white divide-y divide-blue-50">
+                                    <!-- Aquí se insertarán los trabajadores dinámicamente -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section: Reportes -->
+                <section id="reportes" class="content-section">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- Reporte Diario -->
+                        <div class="bg-gradient-to-br from-blue-100 via-blue-50 to-white p-8 rounded-3xl shadow-xl flex flex-col items-center text-center border border-blue-200 hover:scale-105 transition-transform">
+                            <div class="bg-blue-200 p-5 rounded-full mb-5 shadow">
+                                <span class="material-icons text-blue-600 text-4xl">calendar_today</span>
+                            </div>
+                            <h4 class="font-bold text-blue-800 text-xl mb-1">Reporte Diario</h4>
+                            <p class="text-blue-500 text-base mb-5">Asistencia del día de hoy.</p>
+                            <button id="btnDescargarDiario" class="w-full mt-auto bg-gradient-to-r from-blue-700 to-blue-500 text-white px-6 py-3 rounded-xl font-bold shadow hover:from-blue-800 hover:to-blue-600 transition-all">Descargar</button>
+                        </div>
+                        <!-- Reporte Semanal -->
+                        <div class="bg-gradient-to-br from-green-100 via-green-50 to-white p-8 rounded-3xl shadow-xl flex flex-col items-center text-center border border-green-200 hover:scale-105 transition-transform">
+                            <div class="bg-green-200 p-5 rounded-full mb-5 shadow">
+                                <span class="material-icons text-green-600 text-4xl">date_range</span>
+                            </div>
+                            <h4 class="font-bold text-green-800 text-xl mb-1">Reporte Semanal</h4>
+                            <p class="text-green-500 text-base mb-5">Resumen de la semana actual.</p>
+                            <button id="btnDescargarSemanal" class="w-full mt-auto bg-gradient-to-r from-green-700 to-green-500 text-white px-6 py-3 rounded-xl font-bold shadow hover:from-green-800 hover:to-green-600 transition-all">Descargar</button>
+                        </div>
+                        <!-- Reporte Mensual -->
+                        <div class="bg-gradient-to-br from-purple-100 via-purple-50 to-white p-8 rounded-3xl shadow-xl flex flex-col items-center text-center border border-purple-200 hover:scale-105 transition-transform">
+                            <div class="bg-purple-200 p-5 rounded-full mb-5 shadow">
+                                <span class="material-icons text-purple-600 text-4xl">insert_chart</span>
+                            </div>
+                            <h4 class="font-bold text-purple-800 text-xl mb-1">Reporte Mensual</h4>
+                            <p class="text-purple-500 text-base mb-5">Informe completo del mes.</p>
+                            <button id="btnDescargarMensual" class="w-full mt-auto bg-gradient-to-r from-purple-700 to-purple-500 text-white px-6 py-3 rounded-xl font-bold shadow hover:from-purple-800 hover:to-purple-600 transition-all">Descargar</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section: Configuración -->
+                <section id="configuracion" class="content-section">
+                     <div class="bg-white/90 p-10 rounded-3xl shadow-2xl max-w-2xl mx-auto border border-blue-100">
+                        <h3 class="text-2xl font-bold text-blue-700 mb-2 flex items-center gap-2"><span class="material-icons text-blue-400">settings</span> Configuración del Sistema</h3>
+                        <p class="text-base text-slate-500 mb-7">Ajustes para la validación de asistencia.</p>
+                        <form action="#" method="POST" class="space-y-7">
+                            <div>
+                                <label for="wifi-ssid" class="block text-base font-semibold text-slate-600 mb-1">Red WiFi Válida (SSID)</label>
+                                <input type="text" name="wifi-ssid" id="wifi-ssid" placeholder="Ej: OficinaNet_5G" class="mt-1 block w-full px-5 py-3 bg-slate-50 border border-blue-200 rounded-xl shadow focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-blue-400 transition text-lg">
+                                <p class="mt-2 text-xs text-slate-400">El marcaje de asistencia solo será válido si el trabajador está conectado a esta red WiFi.</p>
+                            </div>
+                            <div class="flex justify-end pt-4">
+                                <button type="submit" class="w-full sm:w-auto inline-flex justify-center items-center px-8 py-3 border border-transparent text-lg font-bold rounded-xl shadow text-white bg-gradient-to-r from-blue-700 to-blue-500 hover:from-blue-800 hover:to-blue-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-400 transition-transform transform hover:scale-105">
+                                    Guardar Cambios
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal para mostrar historial -->
+<div id="modalHistorial" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+  <div class="bg-white rounded-3xl shadow-2xl p-10 max-w-lg w-full relative border-2 border-blue-200">
+    <button onclick="cerrarModalHistorial()" class="absolute top-4 right-4 text-blue-400 hover:text-blue-700 text-3xl font-bold transition-all">&times;</button>
+    <h3 id="modalHistorialTitulo" class="text-2xl font-bold mb-6 text-blue-700 flex items-center gap-2"><span class="material-icons text-blue-400">history</span> Historial de Asistencia</h3>
+    <div id="modalHistorialContenido" class="text-slate-700 text-base"></div>
+  </div>
+</div>
+    <!-- Google Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+    <script>
+
+        // Llama a este código cuando cargue tu página de administrador
+        document.addEventListener('DOMContentLoaded', function() {
+            fetch('http://192.168.0.91:8000/admin/notas')
+              .then(response => response.json())
+              .then(notas => {
+                const tabla = document.getElementById('tabla-notas');
+                if (!tabla) return;
+                tabla.innerHTML = '';
+                if (!notas.length) {
+                  const fila = document.createElement('tr');
+                  fila.innerHTML = `<td colspan="5" style="text-align:center;color:#a78bfa;padding:18px;">No hay notas registradas.</td>`;
+                  tabla.appendChild(fila);
+                  return;
+                }
+                notas.forEach(nota => {
+                  const fila = document.createElement('tr');
+                  fila.innerHTML = `
+                    <td>${nota.usuario || ''}</td>
+                    <td>${nota.user_code || ''}</td>
+                    <td>${nota.fecha}</td>
+                    <td>${nota.hora}</td>
+                    <td>${nota.nota}</td>
+                  `;
+                  tabla.appendChild(fila);
+                });
+              });
+        });
+
+        // Cargar notas de los trabajadores
+        function cargarNotas() {
+            const tbody = document.getElementById('tablaNotas');
+            if (!tbody) return;
+            tbody.innerHTML = '<tr><td colspan="3" class="text-center py-4 text-slate-500">Cargando notas...</td></tr>';
+            fetch('http://192.168.0.91:8000/notas')
+                .then(res => res.json())
+                .then(notas => {
+                    tbody.innerHTML = '';
+                    if (!notas.length) {
+                        tbody.innerHTML = '<tr><td colspan="3" class="text-center py-4 text-slate-400">No hay notas registradas.</td></tr>';
+                        return;
+                    }
+                    notas.forEach(nota => {
+                        tbody.innerHTML += `
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap">${nota.trabajador}</td>
+                                <td class="px-6 py-4 whitespace-nowrap">${nota.texto}</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-600">${nota.fecha}</td>
+                            </tr>
+                        `;
+                    });
+                })
+                .catch(() => {
+                    tbody.innerHTML = '<tr><td colspan="3" class="text-center py-4 text-red-500">No se pudo cargar la lista de notas.</td></tr>';
+                });
+        }
+
+        // Función para descargar Excel desde datos JSON
+        function exportarExcel(datos, nombreArchivo) {
+            const ws = XLSX.utils.json_to_sheet(datos);
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, "Reporte");
+            XLSX.writeFile(wb, nombreArchivo);
+        }
+
+        // Descargar Reporte Diario
+        document.addEventListener('DOMContentLoaded', function() {
+            const btnDiario = document.getElementById('btnDescargarDiario');
+            if (btnDiario) {
+                btnDiario.addEventListener('click', function() {
+                    fetch('http://192.168.0.91:8000/reporte/diario')
+                        .then(res => res.json())
+                        .then(data => {
+                            exportarExcel(data.reporte || data, 'reporte_diario.xlsx');
+                        })
+                        .catch(() => alert('No se pudo descargar el reporte diario.'));
+                });
+            }
+            const btnSemanal = document.getElementById('btnDescargarSemanal');
+            if (btnSemanal) {
+                btnSemanal.addEventListener('click', function() {
+                    fetch('http://192.168.0.91:8000/reporte/semanal')
+                        .then(res => res.json())
+                        .then(data => {
+                            exportarExcel(data.reporte || data, 'reporte_semanal.xlsx');
+                        })
+                        .catch(() => alert('No se pudo descargar el reporte semanal.'));
+                });
+            }
+            const btnMensual = document.getElementById('btnDescargarMensual');
+            if (btnMensual) {
+                btnMensual.addEventListener('click', function() {
+                    fetch('http://192.168.0.91:8000/reporte/mensual')
+                        .then(res => res.json())
+                        .then(data => {
+                            exportarExcel(data.reporte || data, 'reporte_mensual.xlsx');
+                        })
+                        .catch(() => alert('No se pudo descargar el reporte mensual.'));
+                });
+            }
+        });
+
+
+        function cargarTrabajadores() {
+            const tbody = document.getElementById('tablaTrabajadores');
+            tbody.innerHTML = '<tr><td colspan="5" class="text-center py-4 text-slate-500">Cargando trabajadores...</td></tr>';
+            fetch('http://192.168.0.91:8000/trabajadores')
+                .then(res => res.json())
+                .then(trabajadores => {
+                    tbody.innerHTML = '';
+                    trabajadores.forEach(t => {
+                        const rowId = `row_${t.code}`;
+                        tbody.innerHTML += `
+                            <tr id="${rowId}">
+                                <td class="px-6 py-4 whitespace-nowrap">${t.full_name}</td>
+                                <td class="px-6 py-4 whitespace-nowrap">${t.username}</td>
+                                <td class="px-6 py-4 whitespace-nowrap">${t.code}</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-600" id="horas_${t.code}">-</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                    <a href="#" class="text-blue-600 hover:text-blue-900" onclick="event.preventDefault(); desglosarHistorial('${t.code}', '${t.full_name}', '${rowId}')">Ver Detalles</a>
+                                </td>
+                            </tr>
+                        `;
+                        // Consultar horas trabajadas por semana y mostrar en formato HH:mm:ss
+                        fetch(`http://192.168.0.91:8000/horario/${t.code}`)
+                            .then(res => res.json())
+                            .then(data => {
+                                // Sumar todos los tiempos de la semana
+                                function sumarTiempos(tiempos) {
+                                    let totalSegundos = 0;
+                                    tiempos.forEach(t => {
+                                        if (!t) return;
+                                        const partes = t.split(":");
+                                        if (partes.length === 3) {
+                                            totalSegundos += parseInt(partes[0], 10) * 3600 + parseInt(partes[1], 10) * 60 + parseInt(partes[2], 10);
+                                        }
+                                    });
+                                    const horas = Math.floor(totalSegundos / 3600).toString().padStart(2, '0');
+                                    const minutos = Math.floor((totalSegundos % 3600) / 60).toString().padStart(2, '0');
+                                    const segundos = (totalSegundos % 60).toString().padStart(2, '0');
+                                    return `${horas}:${minutos}:${segundos}`;
+                                }
+                                let tiemposSemana = [];
+                                if (data.historial && Array.isArray(data.historial)) {
+                                    data.historial.forEach(dia => {
+                                        if (Array.isArray(dia.entradas_salidas) && dia.entradas_salidas.length > 0) {
+                                            dia.entradas_salidas.forEach(par => {
+                                                if (par.tiempo_trabajado) {
+                                                    tiemposSemana.push(par.tiempo_trabajado);
+                                                }
+                                            });
+                                        }
+                                    });
+                                }
+                                document.getElementById(`horas_${t.code}`).textContent = sumarTiempos(tiemposSemana);
+                            })
+                            .catch(() => {
+                                document.getElementById(`horas_${t.code}`).textContent = '-';
+                            });
+                    });
+                })
+                .catch(() => {
+                    tbody.innerHTML = '<tr><td colspan="5" class="text-center py-4 text-red-500">No se pudo cargar la lista de trabajadores.</td></tr>';
+                });
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const contentSections = document.querySelectorAll('.content-section');
+            const pageTitle = document.getElementById('page-title');
+            const pageSubtitle = pageTitle.nextElementSibling;
+
+            // Titles for each section
+            const titles = {
+                'crear-usuario': {
+                    title: 'Crear Nuevo Usuario',
+                    subtitle: 'Rellena el formulario para añadir un nuevo trabajador.'
+                },
+                'trabajadores': {
+                    title: 'Lista de Trabajadores',
+                    subtitle: 'Gestiona los trabajadores activos e inactivos.'
+                },
+                'notas': {
+                    title: 'Notas de los Trabajadores',
+                    subtitle: 'Visualiza todas las notas que han dejado los trabajadores.'
+                },
+                'reportes': {
+                    title: 'Reportes de Asistencia',
+                    subtitle: 'Descarga los informes de asistencia por período.'
+                },
+                'configuracion': {
+                    title: 'Configuración del Sistema',
+                    subtitle: 'Ajustes para la validación de asistencia.'
+                }
+            };
+
+            function switchTab(targetId) {
+                if (targetId === 'notas') {
+                    cargarNotas();
+                }
+                // Update nav links style
+                navLinks.forEach(link => {
+                    if (link.getAttribute('href') === `#${targetId}`) {
+                        link.classList.add('bg-slate-700', 'text-white');
+                        link.classList.remove('hover:bg-slate-700', 'hover:text-white');
+                    } else {
+                        link.classList.remove('bg-slate-700', 'text-white');
+                        link.classList.add('hover:bg-slate-700', 'hover:text-white');
+                    }
+                });
+
+                // Show/hide content sections
+                contentSections.forEach(section => {
+                    if (section.id === targetId) {
+                        section.classList.add('active');
+                    } else {
+                        section.classList.remove('active');
+                    }
+                });
+
+                // Update page header
+                if (titles[targetId]) {
+                    pageTitle.textContent = titles[targetId].title;
+                    pageSubtitle.textContent = titles[targetId].subtitle;
+                }
+            }
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    // Update URL hash without jumping
+                    history.pushState(null, null, `#${targetId}`);
+                    switchTab(targetId);
+                });
+            });
+
+            // Handle initial page load based on URL hash
+            const initialTab = window.location.hash.substring(1) || 'trabajadores';
+            switchTab(initialTab);
+
+            // Handle back/forward browser buttons
+            window.addEventListener('popstate', () => {
+                const tabId = window.location.hash.substring(1) || 'crear-usuario';
+                switchTab(tabId);
+            });
+
+            cargarTrabajadores();
+        });
+
+        // Desglosar historial de asistencias en la tabla
+        window.desglosarHistorial = function(userCode, nombre, rowId) {
+            // Si ya está abierto, lo cierra
+            const old = document.getElementById('desglose_' + userCode);
+            if (old) {
+                old.remove();
+                return;
+            }
+            // Cierra cualquier otro desglose abierto
+            document.querySelectorAll('.row-desglose-historial').forEach(e => e.remove());
+            const tr = document.getElementById(rowId);
+            const newRow = document.createElement('tr');
+            newRow.id = 'desglose_' + userCode;
+            newRow.className = 'row-desglose-historial';
+            newRow.innerHTML = `<td colspan="5"><div class="py-6 text-center text-blue-600">Cargando historial...</div></td>`;
+            tr.parentNode.insertBefore(newRow, tr.nextSibling);
+            fetch(`http://192.168.0.91:8000/horario/${userCode}`)
+                .then(res => res.json())
+                .then(data => {
+                    if (!data.historial || data.historial.length === 0) {
+                        newRow.innerHTML = `<td colspan="5"><div class='text-center py-6 text-slate-500'>No hay registros de asistencia.</div></td>`;
+                        return;
+                    }
+                    function formatearHora(valor) {
+                        if (!valor || valor === '-') return '-';
+                        if (/^\d{2}:\d{2}:\d{2}$/.test(valor)) return valor;
+                        const match = valor.match(/(\d{2}:\d{2}:\d{2})/);
+                        if (match) return match[1];
+                        if (/^\d{2}:\d{2}$/.test(valor)) return valor + ':00';
+                        return valor;
+                    }
+                    // Función para sumar tiempos en formato HH:mm:ss
+                    function sumarTiempos(tiempos) {
+                        let totalSegundos = 0;
+                        tiempos.forEach(t => {
+                            if (!t) return;
+                            const partes = t.split(":");
+                            if (partes.length === 3) {
+                                totalSegundos += parseInt(partes[0], 10) * 3600 + parseInt(partes[1], 10) * 60 + parseInt(partes[2], 10);
+                            }
+                        });
+                        const horas = Math.floor(totalSegundos / 3600).toString().padStart(2, '0');
+                        const minutos = Math.floor((totalSegundos % 3600) / 60).toString().padStart(2, '0');
+                        const segundos = (totalSegundos % 60).toString().padStart(2, '0');
+                        return `${horas}:${minutos}:${segundos}`;
+                    }
+                    // Sumar todos los tiempos de la semana
+                    let tiemposSemana = [];
+                    data.historial.forEach(dia => {
+                        if (Array.isArray(dia.entradas_salidas) && dia.entradas_salidas.length > 0) {
+                            dia.entradas_salidas.forEach(par => {
+                                if (par.tiempo_trabajado) {
+                                    tiemposSemana.push(par.tiempo_trabajado);
+                                }
+                            });
+                        }
+                    });
+                    let totalSemana = sumarTiempos(tiemposSemana);
+                    let html = `<td colspan="5">
+                        <div class="rounded-2xl bg-gradient-to-br from-blue-50 via-white to-blue-100 shadow-lg border border-blue-100 p-6 mb-2">
+                            <div class="flex flex-wrap gap-4 items-center mb-4">
+                                <span class="font-bold text-blue-700 text-base flex items-center gap-1"><span class="material-icons text-blue-400 text-lg">groups</span> Grupo:</span> <span class="text-blue-900 font-semibold">${data.grupo}</span>
+                                <span class="font-bold text-blue-700 text-base flex items-center gap-1"><span class="material-icons text-blue-400 text-lg">timer</span> Total semana:</span> <span class="text-blue-900 font-semibold">${totalSemana}</span>
+                            </div>
+                            <div class="overflow-x-auto">
+                                <table class="min-w-full text-sm border border-blue-100 rounded-xl">
+                                    <thead class="bg-blue-100">
+                                        <tr>
+                                            <th class="px-3 py-2 text-blue-700 font-bold">Fecha</th>
+                                            <th class="px-3 py-2 text-blue-700 font-bold">Entrada</th>
+                                            <th class="px-3 py-2 text-blue-700 font-bold">Salida</th>
+                                            <th class="px-3 py-2 text-blue-700 font-bold">Descanso</th>
+                                            <th class="px-3 py-2 text-blue-700 font-bold">Horas</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                    `;
+                    data.historial.forEach(dia => {
+                        let tiemposTrabajados = [];
+                        if (Array.isArray(dia.entradas_salidas) && dia.entradas_salidas.length > 0) {
+                            dia.entradas_salidas.forEach(par => {
+                                if (par.tiempo_trabajado) {
+                                    tiemposTrabajados.push(par.tiempo_trabajado);
+                                }
+                                html += `<tr class="hover:bg-blue-50 transition">
+                                    <td class='px-3 py-2'>${dia.fecha}</td>
+                                    <td class='px-3 py-2'>${formatearHora(par.entrada) || '-'}</td>
+                                    <td class='px-3 py-2'>${formatearHora(par.salida) || '-'}</td>
+                                    <td class='px-3 py-2'>${dia.descanso || '0'}h</td>
+                                    <td class='px-3 py-2'>${par.tiempo_trabajado || '-'}</td>
+                                </tr>`;
+                            });
+                            // Fila resumen total trabajado del día
+                            html += `<tr class="bg-blue-100 font-bold">
+                                <td colspan="4" class='px-3 py-2 text-right text-blue-700'>Total trabajado:</td>
+                                <td class='px-3 py-2 text-blue-700'>${sumarTiempos(tiemposTrabajados)}</td>
+                            </tr>`;
+                        } else {
+                            html += `<tr class="hover:bg-blue-50 transition">
+                                <td class='px-3 py-2'>${dia.fecha}</td>
+                                <td class='px-3 py-2'>-</td>
+                                <td class='px-3 py-2'>-</td>
+                                <td class='px-3 py-2'>${dia.descanso || '0'}h</td>
+                                <td class='px-3 py-2'>00:00:00</td>
+                            </tr>`;
+                        }
+                    });
+                    html += `</tbody></table></div></div></td>`;
+                    newRow.innerHTML = html;
+                })
+                .catch(() => {
+                    newRow.innerHTML = `<td colspan="5"><div class='text-center py-6 text-red-600'>No se pudo obtener el historial.</div></td>`;
+                });
+        }
+    </script>
+</body>
+</html>
