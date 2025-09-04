@@ -1,94 +1,88 @@
 name: puntualito
 description: "A new Flutter project."
-# The following line prevents the package from being accidentally published to
-# pub.dev using `flutter pub publish`. This is preferred for private packages.
-publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+# La siguiente línea evita que el paquete se publique accidentalmente en
+# pub.dev usando `flutter pub publish`. Es lo preferido para paquetes privados.
+publish_to: 'none'
 
-# The following defines the version and build number for your application.
-# A version number is three numbers separated by dots, like 1.2.43
-# followed by an optional build number separated by a +.
-# Both the version and the builder number may be overridden in flutter
-# build by specifying --build-name and --build-number, respectively.
-# In Android, build-name is used as versionName while build-number used as versionCode.
-# Read more about Android versioning at https://developer.android.com/studio/publish/versioning
-# In iOS, build-name is used as CFBundleShortVersionString while build-number is used as CFBundleVersion.
-# Read more about iOS versioning at
-# https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
-# In Windows, build-name is used as the major, minor, and patch parts
-# of the product and file versions while build-number is used as the build suffix.
+# La siguiente sección define la versión y el número de compilación para tu aplicación.
 version: 1.0.0+1
 
 environment:
-  sdk: ^3.8.1
+  sdk: '>=3.4.0 <4.0.0' # Rango recomendado para mayor compatibilidad
 
-# Dependencies specify other packages that your package needs in order to work.
-# To automatically upgrade your package dependencies to the latest versions
-# consider running `flutter pub upgrade --major-versions`. Alternatively,
-# dependencies can be manually updated by changing the version numbers below to
-# the latest version available on pub.dev. To see which dependencies have newer
-# versions available, run `flutter pub outdated`.
+# Dependencias: Especifica otros paquetes que tu paquete necesita para funcionar.
 dependencies:
   flutter:
     sdk: flutter
 
-  # The following adds the Cupertino Icons font to your application.
-  # Use with the CupertinoIcons class for iOS style icons.
+  # Paquete para guardar datos simples de forma persistente (clave-valor).
+  # NECESARIO para que la lógica de "recordar" la entrada/salida funcione.
+  shared_preferences: ^2.2.3
+
+  # Paquete para realizar llamadas HTTP al backend.
+  http: ^1.2.1
+
+  # Paquete para obtener información de la red (como el nombre del WiFi y la IP).
+  network_info_plus: ^5.0.3
+
+  # Paquete para manejar permisos del dispositivo (como la ubicación para el WiFi).
+  permission_handler: ^11.3.1
+  
+  # Iconos de estilo iOS.
   cupertino_icons: ^1.0.8
-  network_info_plus: ^6.1.4
-  permission_handler: ^12.0.1
-  http: ^1.4.0
-  sqflite: ^2.3.2
-  path: ^1.8.3
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
 
-  # The "flutter_lints" package below contains a set of recommended lints to
-  # encourage good coding practices. The lint set provided by the package is
-  # activated in the `analysis_options.yaml` file located at the root of your
-  # package. See that file for information about deactivating specific lint
-  # rules and activating additional ones.
-  flutter_lints: ^6.0.0
+  # Paquete para generar los iconos de la aplicación automáticamente.
+  flutter_launcher_icons: ^0.13.1
 
-# For information on the generic Dart part of this file, see the
-# following page: https://dart.dev/tools/pub/pubspec
+  # Contiene un conjunto de lints (reglas de código) recomendados para fomentar buenas prácticas.
+  flutter_lints: ^4.0.0
 
-# The following section is specific to Flutter packages.
+# La siguiente sección es específica para los paquetes de Flutter.
 flutter:
 
-  # The following line ensures that the Material Icons font is
-  # included with your application, so that you can use the icons in
-  # the material Icons class.
+  # La siguiente línea garantiza que la fuente Material Icons esté
+  # incluida en tu aplicación, para que puedas usar los iconos de
+  # la clase material Icons.
   uses-material-design: true
 
-  # To add assets to your application, add an assets section, like this:
+  # Para añadir assets a tu aplicación, añade una sección de assets, así:
   # assets:
-  #   - images/a_dot_burr.jpeg
-  #   - images/a_dot_ham.jpeg
+  #   - assets/images/logo.png
+  #   - assets/icons/app_icon.png
 
-  # An image asset can refer to one or more resolution-specific "variants", see
-  # https://flutter.dev/to/resolution-aware-images
-
-  # For details regarding adding assets from package dependencies, see
-  # https://flutter.dev/to/asset-from-package
-
-  # To add custom fonts to your application, add a fonts section here,
-  # in this "flutter" section. Each entry in this list should have a
-  # "family" key with the font family name, and a "fonts" key with a
-  # list giving the asset and other descriptors for the font. For
-  # example:
+  # Para añadir fuentes personalizadas a tu aplicación, añade una sección de fuentes aquí,
+  # en esta sección "flutter". Cada entrada en esta lista debe tener una
+  # clave "family" con el nombre de la familia de la fuente, y una clave "fonts" con una
+  # lista que proporciona el asset y otros descriptores para la fuente.
   # fonts:
-  #   - family: Schyler
+  #   - family: Montserrat
   #     fonts:
-  #       - asset: fonts/Schyler-Regular.ttf
-  #       - asset: fonts/Schyler-Italic.ttf
-  #         style: italic
-  #   - family: Trajan Pro
-  #     fonts:
-  #       - asset: fonts/TrajanPro.ttf
-  #       - asset: fonts/TrajanPro_Bold.ttf
+  #       - asset: assets/fonts/Montserrat-Regular.ttf
+  #       - asset: assets/fonts/Montserrat-Bold.ttf
   #         weight: 700
-  #
-  # For details regarding fonts from package dependencies,
-  # see https://flutter.dev/to/font-from-package
+
+# Configuración para flutter_launcher_icons
+# Asegúrate de que las rutas de las imágenes sean correctas en tu proyecto.
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
+  remove_alpha_ios: true
+  image_path: "assets/icons/app_icon.png" # Ruta al icono principal
+  adaptive_icon_background: "#FFFFFF" # Fondo para iconos adaptables de Android
+  adaptive_icon_foreground: "assets/icons/app_icon.png" # Primer plano para iconos adaptables
+  web:
+    generate: true
+    image_path: "assets/icons/app_icon.png"
+    background_color: "#FFFFFF"
+    theme_color: "#6A7FDB"
+  windows:
+    generate: true
+    image_path: "assets/icons/app_icon.png"
+    icon_size: 48
+  macos:
+    generate: true
+    image_path: "assets/icons/app_icon.png"

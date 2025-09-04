@@ -245,7 +245,7 @@
 
         // Llama a este código cuando cargue tu página de administrador
         document.addEventListener('DOMContentLoaded', function() {
-            fetch('http://192.168.0.91:8000/admin/notas')
+            fetch('http://192.168.0.17:8000/admin/notas')
               .then(response => response.json())
               .then(notas => {
                 const tabla = document.getElementById('tabla-notas');
@@ -276,7 +276,7 @@
             const tbody = document.getElementById('tablaNotas');
             if (!tbody) return;
             tbody.innerHTML = '<tr><td colspan="3" class="text-center py-4 text-slate-500">Cargando notas...</td></tr>';
-            fetch('http://192.168.0.91:8000/notas')
+            fetch('http://192.168.0.17:8000/notas')
                 .then(res => res.json())
                 .then(notas => {
                     tbody.innerHTML = '';
@@ -312,7 +312,7 @@
             const btnDiario = document.getElementById('btnDescargarDiario');
             if (btnDiario) {
                 btnDiario.addEventListener('click', function() {
-                    fetch('http://192.168.0.91:8000/reporte/diario')
+            fetch('http://192.168.0.17:8000/reporte/diario')
                         .then(res => res.json())
                         .then(data => {
                             exportarExcel(data.reporte || data, 'reporte_diario.xlsx');
@@ -323,7 +323,7 @@
             const btnSemanal = document.getElementById('btnDescargarSemanal');
             if (btnSemanal) {
                 btnSemanal.addEventListener('click', function() {
-                    fetch('http://192.168.0.91:8000/reporte/semanal')
+            fetch('http://192.168.0.17:8000/reporte/semanal')
                         .then(res => res.json())
                         .then(data => {
                             exportarExcel(data.reporte || data, 'reporte_semanal.xlsx');
@@ -334,7 +334,7 @@
             const btnMensual = document.getElementById('btnDescargarMensual');
             if (btnMensual) {
                 btnMensual.addEventListener('click', function() {
-                    fetch('http://192.168.0.91:8000/reporte/mensual')
+            fetch('http://192.168.0.17:8000/reporte/mensual')
                         .then(res => res.json())
                         .then(data => {
                             exportarExcel(data.reporte || data, 'reporte_mensual.xlsx');
@@ -348,7 +348,7 @@
         function cargarTrabajadores() {
             const tbody = document.getElementById('tablaTrabajadores');
             tbody.innerHTML = '<tr><td colspan="5" class="text-center py-4 text-slate-500">Cargando trabajadores...</td></tr>';
-            fetch('http://192.168.0.91:8000/trabajadores')
+            fetch('http://192.168.0.17:8000/trabajadores')
                 .then(res => res.json())
                 .then(trabajadores => {
                     tbody.innerHTML = '';
@@ -362,11 +362,12 @@
                                 <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-600" id="horas_${t.code}">-</td>
                                 <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
                                     <a href="#" class="text-blue-600 hover:text-blue-900" onclick="event.preventDefault(); desglosarHistorial('${t.code}', '${t.full_name}', '${rowId}')">Ver Detalles</a>
+                                    <button onclick="eliminarUsuario('${t.code}', this)" class="ml-2 text-red-600 hover:text-red-800 font-bold" title="Eliminar usuario">Eliminar</button>
                                 </td>
                             </tr>
                         `;
                         // Consultar horas trabajadas por semana y mostrar en formato HH:mm:ss
-                        fetch(`http://192.168.0.91:8000/horario/${t.code}`)
+                        fetch(`http://192.168.0.17:8000/horario/${t.code}`)
                             .then(res => res.json())
                             .then(data => {
                                 // Sumar todos los tiempos de la semana
@@ -508,7 +509,7 @@
             newRow.className = 'row-desglose-historial';
             newRow.innerHTML = `<td colspan="5"><div class="py-6 text-center text-blue-600">Cargando historial...</div></td>`;
             tr.parentNode.insertBefore(newRow, tr.nextSibling);
-            fetch(`http://192.168.0.91:8000/horario/${userCode}`)
+            fetch(`http://192.168.0.17:8000/horario/${userCode}`)
                 .then(res => res.json())
                 .then(data => {
                     if (!data.historial || data.historial.length === 0) {
@@ -606,6 +607,64 @@
                     newRow.innerHTML = `<td colspan="5"><div class='text-center py-6 text-red-600'>No se pudo obtener el historial.</div></td>`;
                 });
         }
+
+        // Script para crear usuario desde el formulario
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.querySelector('form');
+    if (form) {
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nombres = document.getElementById('first-name').value.trim();
+            const apellidos = document.getElementById('last-name').value.trim();
+            const username = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value.trim();
+
+            // Puedes generar el código automáticamente o pedirlo en el formulario
+            const code = username + Math.floor(Math.random() * 10000);
+
+            fetch('http://192.168.0.17:8000/usuarios/', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    username: username,
+                    code: code,
+                    password: password,
+                    full_name: `${nombres} ${apellidos}`
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.detail) {
+                    alert('Error: ' + data.detail);
+                } else {
+                    alert('Usuario creado correctamente');
+                    form.reset();
+                }
+            })
+            .catch(() => alert('No se pudo crear el usuario'));
+        });
+    }
+});
+
+// Función para eliminar usuario
+function eliminarUsuario(userCode, btn) {
+    if (!confirm('¿Estás seguro de que deseas eliminar este usuario?')) return;
+    fetch(`http://192.168.0.17:8000/usuarios/${userCode}`, {
+        method: 'DELETE'
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.detail && data.detail.includes('eliminado')) {
+            // Elimina la fila de la tabla
+            const row = btn.closest('tr');
+            if (row) row.remove();
+            alert('Usuario eliminado correctamente');
+        } else {
+            alert('Error: ' + (data.detail || 'No se pudo eliminar el usuario'));
+        }
+    })
+    .catch(() => alert('No se pudo eliminar el usuario'));
+}
     </script>
 </body>
 </html>

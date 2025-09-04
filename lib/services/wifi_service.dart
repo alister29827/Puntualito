@@ -14,22 +14,20 @@ class WifiConnectionResult {
 }
 
 class WifiService {
-  // Cambia esto para que sea la MAC del router de la empresa
-  final String companyBssid;
+  // Red de la empresa autorizada
+  final String companyNetwork;
   final NetworkInfo _networkInfo = NetworkInfo();
 
-  // Actualiza el constructor
-  WifiService({required this.companyBssid});
+  // Constructor actualizado para validar por red
+  WifiService({required this.companyNetwork});
 
-  Future<String?> getCurrentBssid() async {
-    return await _networkInfo.getWifiBSSID();
+  Future<String?> getCurrentIP() async {
+    return await _networkInfo.getWifiIP();
   }
 
   Future<WifiConnectionResult> checkConnection() async {
-    String? wifiBSSID;
     String? wifiIP;
     try {
-      wifiBSSID = await _networkInfo.getWifiBSSID(); // <-- OBTENER BSSID
       wifiIP = await _networkInfo.getWifiIP();
     } on PlatformException {
       return WifiConnectionResult(
@@ -39,22 +37,27 @@ class WifiService {
       );
     }
 
-    print('BSSID detectado: $wifiBSSID');
-    print('BSSID de la empresa: $companyBssid');
+    print('IP detectada: $wifiIP');
+    print('Red autorizada: $companyNetwork');
 
-    if (wifiBSSID == companyBssid) {
-      // <-- COMPARAR BSSID
+    // Verificar si la IP está en la red de la empresa
+    if (wifiIP != null && _isInCompanyNetwork(wifiIP)) {
       return WifiConnectionResult(
         isConnected: true,
         status: 'Conectado a la red de la empresa',
-        ip: wifiIP ?? 'No disponible',
+        ip: wifiIP,
       );
     } else {
       return WifiConnectionResult(
         isConnected: false,
-        status: 'No estás en la red de la empresa.', // Mensaje más genérico
-        ip: '',
+        status: 'No estás conectado a la red de la empresa.',
+        ip: wifiIP ?? '',
       );
     }
+  }
+
+  // Verificar si la IP está en la red de la empresa
+  bool _isInCompanyNetwork(String ip) {
+    return ip.startsWith(companyNetwork);
   }
 }

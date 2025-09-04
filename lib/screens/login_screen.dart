@@ -14,6 +14,7 @@ class _LoginScreenState extends State<LoginScreen> {
   String _code = '';
   bool _isLoading = false;
   String? _error;
+  bool _obscureCode = true;
 
   void _login() async {
     setState(() {
@@ -21,7 +22,7 @@ class _LoginScreenState extends State<LoginScreen> {
       _error = null;
     });
 
-    final url = 'http://192.168.0.91:8000/login/';
+    final url = 'http://192.168.0.17:8000/login/';
     try {
       final response = await http
           .post(
@@ -188,12 +189,23 @@ class _LoginScreenState extends State<LoginScreen> {
                             borderRadius: BorderRadius.circular(16),
                             borderSide: BorderSide.none,
                           ),
+                          suffixIcon: IconButton(
+                            icon: Icon(
+                              _obscureCode ? Icons.visibility_off : Icons.visibility,
+                              color: Color(0xFF6A7FDB),
+                            ),
+                            onPressed: () {
+                              setState(() {
+                                _obscureCode = !_obscureCode;
+                              });
+                            },
+                          ),
                         ),
                         style: TextStyle(
                           fontSize: 16,
                           fontFamily: 'Montserrat',
                         ),
-                        obscureText: true,
+                        obscureText: _obscureCode,
                         onChanged: (v) => _code = v,
                         validator: (v) =>
                             v == null || v.isEmpty ? 'Ingrese su código' : null,

@@ -28,7 +28,7 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
   Future<void> _fetchSchedule() async {
     // Asegúrate de que la IP y el endpoint sean los correctos para tu backend.
     final url = Uri.parse(
-      'http://192.168.0.91:8000/horario/${widget.employee['code']}',
+      'http://192.168.0.17:8000/horario/${widget.employee['code']}',
     );
 
     try {
